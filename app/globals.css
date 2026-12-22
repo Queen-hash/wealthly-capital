@@ -1,5 +1,174 @@
 @import "tailwindcss";
 
-body {
-  background-color: #020617; /* bg-slate-950 */
+/*
+  Token desain Wealthly.
+  Warna dasar tetap navy + emas. Ditambah lapisan (garis tipis, bayangan halus,
+  latar bertingkat) supaya tidak terlihat datar.
+*/
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+  --font-display: var(--font-display), Georgia, "Times New Roman", serif;
+
+  --color-ink: #070c16;
+  /* Tirai gelap di belakang dialog. Tetap gelap di kedua tema. */
+  --color-tirai: #070c16;
+  --color-navy: #0f172a;
+  --color-surface: #101a2b;
+  --color-surface-2: #152134;
+  --color-line: #223049;
+  --color-line-strong: #52688f;
+  --color-gold: #d4af7c;
+  --color-gold-strong: #c09a66;
+  /* Emas untuk teks dan garis tipis. Lebih gelap di tema terang supaya lewat 4.5:1. */
+  --color-gold-kuat: #d4af7c;
+  /* Teks di atas bidang emas selalu gelap, di kedua tema. */
+  --color-gold-fg: #0f172a;
+  --color-fg: #edf1f7;
+  --color-fg-muted: #93a1b6;
+  --color-danger: #e8877c;
+}
+
+/* Logo mengikuti tema: logo putih di tema gelap, logo navy di tema terang. */
+.logo-untuk-terang {
+  display: none;
+}
+
+.tema-terang .logo-untuk-gelap {
+  display: none;
+}
+
+.tema-terang .logo-untuk-terang {
+  display: block;
+}
+
+/* Tema terang. Kelas dipasang di <html>. */
+.tema-terang {
+  --color-ink: #f5f3ee;
+  --color-navy: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-2: #fbf9f5;
+  --color-line: #e3ded2;
+  --color-line-strong: #8b8478;
+  --color-fg: #131c29;
+  --color-fg-muted: #5a6577;
+  --color-gold-kuat: #7d5f28;
+  --color-danger: #b4402f;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  html.tema-terang {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-gold) 35%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-kuat);
+    outline-offset: 2px;
+  }
+
+  /* Semua yang bisa diklik harus terlihat bisa diklik. */
+  a[href],
+  button:not(:disabled),
+  select:not(:disabled),
+  label[for],
+  summary,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Angka uang memakai lebar digit tetap supaya tidak bergeser saat nilainya berubah. */
+.angka {
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+  Satu cahaya emas tipis dari atas. Gunanya memberi tempat pada aksen emas,
+  bukan hiasan: hanya satu lapis, dan teks di atasnya tetap lewat 4.5:1.
+*/
+.latar-dalam {
+  background-image: radial-gradient(120% 62% at 50% -14%, rgba(212, 175, 124, 0.1), transparent 64%);
+}
+
+/*
+  Fokus kolom isian: garis emas penuh ditambah cincin tipis.
+  Ditaruh di CSS biasa supaya tidak bergantung pada urutan kelas utilitas.
+*/
+.bidang-isian:focus-within {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-gold) 20%, transparent);
+}
+
+/* Kolom yang salah tetap merah saat difokus, supaya tanda salahnya tidak hilang. */
+.bidang-isian.bidang-galat:focus-within {
+  border-color: var(--color-danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-danger) 20%, transparent);
+}
+
+/*
+  Perpindahan form masuk dan form daftar.
+  Form yang baru dibuka masuk dari arah tujuannya, jadi arah gerak selalu masuk akal:
+  masuk -> daftar bergerak ke kiri, daftar -> masuk bergerak ke kanan.
+*/
+@keyframes masuk-dari-kanan {
+  from {
+    opacity: 0;
+    transform: translate3d(22px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes masuk-dari-kiri {
+  from {
+    opacity: 0;
+    transform: translate3d(-22px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.masuk-dari-kanan {
+  animation: masuk-dari-kanan 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.masuk-dari-kiri {
+  animation: masuk-dari-kiri 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .masuk-dari-kanan,
+  .masuk-dari-kiri {
+    animation: none;
+  }
+}
+
+/* Garis emas tipis. Dipakai sebagai pemisah halus, bukan kotak penuh. */
+.garis-emas-tipis {
+  background-image: linear-gradient(90deg, transparent, rgba(212, 175, 124, 0.45), transparent);
 }

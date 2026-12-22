@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+build/
+coverage/
+graphify-out/
+backup/
+output/
+.agents/
+.playwright-cli/
+public/
+package-lock.json
+tsconfig.tsbuildinfo
+next-env.d.ts

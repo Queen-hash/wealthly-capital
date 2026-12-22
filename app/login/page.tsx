@@ -1,42 +1,48 @@
 'use client';
 import { useState } from 'react';
-import { useRouter } from 'next/navigation'; // Buat mindahin halaman otomatis
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { Eye, EyeOff } from 'lucide-react';
+import { API_BASE_URL } from '../apiConfig';
+import Tombol from '../components/ui/Tombol';
+import Merek from '../components/ui/Merek';
+import { KolomIsian } from '../components/ui/KolomIsian';
 
 export default function Login() {
   const router = useRouter();
-  const [formData, setFormData] = useState({
-    username: '',
-    password: ''
-  });
-  
-  const [popupMsg, setPopupMsg] = useState<string | null>(null);
+  const [formData, setFormData] = useState({ username: '', password: '' });
+  const [lihatSandi, setLihatSandi] = useState(false);
+  const [galat, setGalat] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [berhasil, setBerhasil] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
     });
+    if (galat) setGalat(null);
   };
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+  
     setIsLoading(true);
+    setGalat(null);
 
     try {
-      const res = await fetch('http://192.168.1.10/api_wealthly/login.php', {
+      const res = await fetch(`${API_BASE_URL}/login.php`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
       });
-      
+
       const textRes = await res.text();
       let data;
       try {
         data = JSON.parse(textRes);
-      } catch (err) {
-        setPopupMsg("PHP Error boss! Cek console.");
+      } catch {
+        setGalat('Terjadi kesalahan pada server. Coba lagi sebentar.');
         setIsLoading(false);
         return;
       }
@@ -44,84 +50,107 @@ export default function Login() {
       if (data.status === 'success') {
         // Simpan data profil user ke penyimpanan browser (Local Storage)
         localStorage.setItem('user_wealthly', JSON.stringify(data.data));
-        
-        setPopupMsg("Login Berhasil! Mengalihkan...");
-        
-        // Jeda 1.5 detik, lalu lempar user ke halaman utama (Dashboard)
-        setTimeout(() => {
-          router.push('/'); // Sesuaikan '/' dengan URL dashboard/home lu
-        }, 1500);
 
-      } else {
-        setPopupMsg(`${data.pesan}`);
+        setBerhasil(true);
+        setTimeout(() => {
+          router.push('/');
+        }, 900);
+        return;
       }
-    } catch (error) {
-      setPopupMsg("Server XAMPP mati atau error koneksi.");
+
+      setGalat(data.pesan || 'Username atau password salah.');
+    } catch {
+      setGalat('Tidak bisa terhubung ke server. Periksa koneksi Anda.');
     }
-    
+
     setIsLoading(false);
   };
 
   return (
-    <div className="min-h-screen bg-[#0F172A] flex items-center justify-center p-4">
-      <div className="w-full max-w-sm bg-slate-900 border border-slate-700 p-8 rounded-2xl shadow-2xl animate-in zoom-in duration-300">
-        
-        <div className="text-center mb-8">
-          <h1 className="text-2xl font-black text-[#D4AF7C] mb-2">Welcome Back!</h1>
-          <p className="text-slate-400 text-sm">Masuk ke akun Wealthly Anda</p>
+    <main className="latar-dalam masuk-dari-kiri min-h-screen bg-ink text-fg">
+      {/*
+        Ponsel: satu kolom, urutan tetap seperti sebelumnya.
+        Desktop: dua kolom, panel merek di kiri dan formulir di kanan.
+      */}
+      <div className="mx-auto flex min-h-screen w-full max-w-260 flex-col px-6 pb-9 pt-12 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] lg:items-center lg:gap-20 lg:px-10 lg:py-16">
+        <div className="mx-auto w-full max-w-110 lg:max-w-105">
+          <Merek />
+
+          <div className="mt-14 lg:mt-16">
+            <h1 className="font-display text-[34px] leading-[1.1] text-fg lg:text-[44px]">
+              Selamat Datang
+              <br />
+              <span className="text-gold">Kembali</span>
+            </h1>
+            <p className="mt-3 max-w-[30ch] text-[14px] leading-relaxed text-fg-muted lg:text-[15px]">
+              Kelola investasi, portofolio, dan penarikan dana dalam satu tempat.
+            </p>
+          </div>
         </div>
 
-        <form onSubmit={handleLogin} className="space-y-4">
-          <div>
-            <input 
-              type="text" name="username" placeholder="Username" required
-              value={formData.username} onChange={handleChange}
-              className="w-full bg-slate-800 border border-slate-700 text-white px-4 py-3 rounded-xl outline-none focus:border-[#D4AF7C] transition-colors"
+        <div className="mx-auto flex w-full max-w-110 flex-1 flex-col lg:flex-none">
+          <form onSubmit={handleLogin} className="mt-9 space-y-4 lg:mt-0">
+            <KolomIsian
+              label="Username"
+              name="username"
+              autoComplete="username"
+              placeholder="Masukkan username"
+              required
+              value={formData.username}
+              onChange={handleChange}
+              aria-describedby={galat ? 'galat-masuk' : undefined}
             />
-          </div>
-          <div>
-            <input 
-              type="password" name="password" placeholder="Password" required
-              value={formData.password} onChange={handleChange}
-              className="w-full bg-slate-800 border border-slate-700 text-white px-4 py-3 rounded-xl outline-none focus:border-[#D4AF7C] transition-colors"
+
+            <KolomIsian
+              label="Password"
+              name="password"
+              type={lihatSandi ? 'text' : 'password'}
+              autoComplete="current-password"
+              placeholder="Masukkan password"
+              required
+              value={formData.password}
+              onChange={handleChange}
+              aria-describedby={galat ? 'galat-masuk' : undefined}
+              aksi={
+                <button
+                  type="button"
+                  onClick={() => setLihatSandi(!lihatSandi)}
+                  aria-label={lihatSandi ? 'Sembunyikan password' : 'Tampilkan password'}
+                  aria-pressed={lihatSandi}
+                  className="-mr-2 grid h-11 w-11 shrink-0 place-items-center rounded-lg text-fg-muted transition-colors hover:text-fg"
+                >
+                  {lihatSandi ? (
+                    <EyeOff className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Eye className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </button>
+              }
             />
-          </div>
 
-          <button 
-            type="submit" 
-            disabled={isLoading}
-            className="w-full bg-[#D4AF7C] hover:bg-[#c29b62] text-[#0F172A] font-bold py-3 rounded-xl transition-colors mt-4 disabled:opacity-50"
-          >
-            {isLoading ? 'Mengecek Data...' : 'Masuk Sekarang'}
-          </button>
-        </form>
-
-        <div className="mt-6 text-center text-sm text-slate-400">
-          Belum punya akun?{' '}
-          <Link href="/register" className="text-[#D4AF7C] font-bold hover:underline">
-            Daftar di sini
-          </Link>
-        </div>
-
-      </div>
-
-      {/* Popup Notifikasi */}
-      {popupMsg && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-slate-800 border border-[#D4AF7C] p-6 rounded-2xl max-w-sm w-full text-center shadow-2xl">
-            <p className="text-white font-medium mb-6">{popupMsg}</p>
-            {/* Tombol tutup hanya muncul kalau error, kalau sukses biar otomatis redirect */}
-            {!popupMsg.includes("Berhasil") && (
-              <button 
-                onClick={() => setPopupMsg(null)}
-                className="bg-[#D4AF7C] text-[#0F172A] px-6 py-2 rounded-lg font-bold w-full"
+            {galat && (
+              <p
+                id="galat-masuk"
+                role="alert"
+                className="rounded-xl border border-danger/30 bg-danger/10 px-3.5 py-2.5 text-[13px] leading-relaxed text-danger"
               >
-                Tutup
-              </button>
+                {galat}
+              </p>
             )}
-          </div>
+
+            <Tombol type="submit" penuh memuat={isLoading} className="mt-2">
+              {berhasil ? 'Berhasil. Mengalihkan…' : isLoading ? 'Memeriksa…' : 'Masuk'}
+            </Tombol>
+          </form>
+
+          <p className="mt-6 text-center text-[13px] text-fg-muted">
+            Belum punya akun?{' '}
+            <Link href="/register" className="font-semibold text-gold hover:underline">
+              Daftar
+            </Link>
+          </p>
         </div>
-      )}
-    </div>
+      </div>
+    </main>
   );
 }

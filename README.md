@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wealthly Capital — Frontend
 
-## Getting Started
+Aplikasi web investasi Wealthly Capital. Repo ini hanya berisi frontend Next.js. Data, autentikasi, dan semua logika uang ada di backend PHP terpisah.
 
-First, run the development server:
+## Teknologi
+
+- Next.js 16 (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- lucide-react (ikon)
+
+## Halaman
+
+| Rute | Isi |
+|---|---|
+| `/` | Dashboard. Berisi layar beranda, deposit, tarik dana, portofolio, jaringan, riwayat, profil, dan keamanan. |
+| `/login` | Masuk |
+| `/register` | Pendaftaran dua langkah |
+
+## Menjalankan
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Perintah lain:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build   # build produksi
+npm run start   # jalankan hasil build
+npm run lint    # ESLint
+npx tsc --noEmit  # cek tipe
+```
 
-## Learn More
+## Konfigurasi API
 
-To learn more about Next.js, take a look at the following resources:
+Alamat backend diatur di `app/apiConfig.ts`:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. `NEXT_PUBLIC_API_URL` bila diisi.
+2. Bawaannya `http://localhost/api_wealthly`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Salin `.env.example` menjadi `.env.local`, lalu isi nilainya bila backend berada di alamat lain.
 
-## Deploy on Vercel
+## Backend
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Backend PHP berada di luar repo ini, contohnya `C:\xampp\htdocs\api_wealthly`. Frontend memanggil endpoint berikut:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`login.php`, `register.php`, `logout.php`, `get_user.php`, `get_katalog.php`, `get_investasi.php`, `get_notifikasi.php`, `get_jaringan.php`, `riwayat.php`, `deposit.php`, `withdraw.php`, `buy_invest.php`, `update_bank.php`, `update_profile.php`, `update_security.php`, `upload_bukti.php`, `read_notif.php`, `lihat_bukti.php`.
+
+Semua endpoint yang menyentuh data user memerlukan token. Token dikirim lewat header `X-Auth-Token` dan disimpan di `localStorage` setelah login.
+
+## Aturan bisnis
+
+- Setiap user memerlukan PIN 6 angka untuk membeli paket dan menarik dana. PIN disetel di menu Keamanan & PIN.
+- Deposit minimal Rp 10.000. Penarikan minimal Rp 50.000.
+- Harga paket, profit harian, dan durasi diambil dari database, bukan dari klien.
+
+## Status keamanan
+
+Backend sudah memakai prepared statement, token bertanda tangan HMAC, verifikasi PIN, pembatas percobaan login, dan daftar origin CORS.
+
+Yang belum selesai ada di `roadmap.md`, terutama di sisi frontend: penanganan 401, data rekening dari server, dan security header.
+
+## Catatan
+
+- Perubahan kode belum di-commit. Jalankan `git status` untuk melihatnya.
+- Rencana perbaikan ada di `roadmap.md`.

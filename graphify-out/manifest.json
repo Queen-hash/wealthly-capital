@@ -1,0 +1,248 @@
+{
+  "app/apiConfig.ts": {
+    "mtime": 1797269436.667634,
+    "seen": 1797588327.0042346,
+    "ast_hash": "a16fef0904ce132108c324f41c8d2057",
+    "semantic_hash": ""
+  },
+  "app/components/BottomNav.tsx": {
+    "mtime": 1797266732.7200172,
+    "seen": 1797588327.004236,
+    "ast_hash": "d9ac88b788a33c9f699df07b7cb9b8e4",
+    "semantic_hash": ""
+  },
+  "app/components/modals/AlertModal.tsx": {
+    "mtime": 1797349093.5262215,
+    "seen": 1797588327.0042377,
+    "ast_hash": "19be6ed3f49bdbaf291f09ae3c32b1b3",
+    "semantic_hash": ""
+  },
+  "app/components/modals/BeritaModal.tsx": {
+    "mtime": 1797433940.1443,
+    "seen": 1797588327.004239,
+    "ast_hash": "5ad3ea9b28a52d8676afd6bec0c3677d",
+    "semantic_hash": ""
+  },
+  "app/components/modals/InvestConfirmModal.tsx": {
+    "mtime": 1797189766.8035586,
+    "seen": 1797588327.0042408,
+    "ast_hash": "f0aea7e7dcd41e37dbdd9e91e5d32211",
+    "semantic_hash": ""
+  },
+  "app/components/modals/LogoutModal.tsx": {
+    "mtime": 1797324443.339259,
+    "seen": 1797588327.0042422,
+    "ast_hash": "db59ab7f7b25e0f8a5dd7b18f6c68b7e",
+    "semantic_hash": ""
+  },
+  "app/components/modals/NotifikasiPanel.tsx": {
+    "mtime": 1797426518.7169585,
+    "seen": 1797588327.0042436,
+    "ast_hash": "e0d2478509737d8bc82da924a9f99a39",
+    "semantic_hash": ""
+  },
+  "app/components/modals/PaymentModal.tsx": {
+    "mtime": 1797349093.5066967,
+    "seen": 1797588327.0042455,
+    "ast_hash": "a3cfee81e2e4f9cf19d26ec51339e622",
+    "semantic_hash": ""
+  },
+  "app/components/modals/ProfileModal.tsx": {
+    "mtime": 1797427207.3391397,
+    "seen": 1797588327.004247,
+    "ast_hash": "0aa2b2204fc4c5d80a84f7100ef03db7",
+    "semantic_hash": ""
+  },
+  "app/components/ui/Ikon.tsx": {
+    "mtime": 1797427140.1089678,
+    "seen": 1797588327.004253,
+    "ast_hash": "16589659cd224aba74bef55c6c9ba010",
+    "semantic_hash": ""
+  },
+  "app/components/ui/KolomIsian.tsx": {
+    "mtime": 1797324443.1820383,
+    "seen": 1797588327.0042548,
+    "ast_hash": "da60aa22a1d8de9b261962ee5185de36",
+    "semantic_hash": ""
+  },
+  "app/components/ui/Merek.tsx": {
+    "mtime": 1797251203.1998913,
+    "seen": 1797588327.0042562,
+    "ast_hash": "0a700a799a1a519940497be3acb0a4f7",
+    "semantic_hash": ""
+  },
+  "app/components/ui/Tombol.tsx": {
+    "mtime": 1797324443.1918514,
+    "seen": 1797588327.0042577,
+    "ast_hash": "cc6f9d2d3b6047469a8ded41f6ba5011",
+    "semantic_hash": ""
+  },
+  "app/layout.tsx": {
+    "mtime": 1797248089.781658,
+    "seen": 1797588327.0042593,
+    "ast_hash": "46f907c66ef7d70d4d63c76d7a689015",
+    "semantic_hash": ""
+  },
+  "app/lib/apiClient.ts": {
+    "mtime": 1797440809.3328638,
+    "seen": 1797588327.0042608,
+    "ast_hash": "4eaf23d168389339bfbcdd9eadd7a857",
+    "semantic_hash": ""
+  },
+  "app/lib/berita.ts": {
+    "mtime": 1797433940.1227787,
+    "seen": 1797588327.0042627,
+    "ast_hash": "23a3b56bca3cdaf86759d941d230364d",
+    "semantic_hash": ""
+  },
+  "app/lib/formatTanggal.ts": {
+    "mtime": 1797426037.9518113,
+    "seen": 1797588327.004264,
+    "ast_hash": "6f14ac92ba671000dac4788a0d9114c5",
+    "semantic_hash": ""
+  },
+  "app/lib/keanggotaan.ts": {
+    "mtime": 1797435234.3825603,
+    "seen": 1797588327.0042658,
+    "ast_hash": "4e67509832a971de74e632dbd13e7db6",
+    "semantic_hash": ""
+  },
+  "app/login/page.tsx": {
+    "mtime": 1797268429.0934486,
+    "seen": 1797588327.0042672,
+    "ast_hash": "dc745892c4f39aee97014c69824ce968",
+    "semantic_hash": ""
+  },
+  "app/page.tsx": {
+    "mtime": 1797587721.3709433,
+    "seen": 1797588327.0042691,
+    "ast_hash": "b41b9a49851e33b87d430e736fa0ab09",
+    "semantic_hash": ""
+  },
+  "app/register/page.tsx": {
+    "mtime": 1797253268.4449284,
+    "seen": 1797588327.0042727,
+    "ast_hash": "314c10ce5ec367072263b6131b270ab7",
+    "semantic_hash": ""
+  },
+  "app/screens/Beranda.tsx": {
+    "mtime": 1797440914.0261662,
+    "seen": 1797588327.0042746,
+    "ast_hash": "f5d5b62af0c5224c5e414abdbbd0788d",
+    "semantic_hash": ""
+  },
+  "app/screens/Deposit.tsx": {
+    "mtime": 1797435318.4817061,
+    "seen": 1797588327.0042763,
+    "ast_hash": "4eb48eb50e26957306af1dc231725d37",
+    "semantic_hash": ""
+  },
+  "app/screens/DetailProduk.tsx": {
+    "mtime": 1797303703.2777874,
+    "seen": 1797588327.0042777,
+    "ast_hash": "ddcf2ecbd319ee2102315129f79e5bf7",
+    "semantic_hash": ""
+  },
+  "app/screens/Invest.tsx": {
+    "mtime": 1797310118.8304353,
+    "seen": 1797588327.0042796,
+    "ast_hash": "7dd3cec862bd12217e60a41fe95da915",
+    "semantic_hash": ""
+  },
+  "app/screens/Jaringan.tsx": {
+    "mtime": 1797313969.4510157,
+    "seen": 1797588327.004281,
+    "ast_hash": "d1e32e5193e373f77b20cf9472eca55d",
+    "semantic_hash": ""
+  },
+  "app/screens/LevelKeanggotaan.tsx": {
+    "mtime": 1797435318.3570054,
+    "seen": 1797588327.004283,
+    "ast_hash": "661e40d8067984e27a83f41396f90251",
+    "semantic_hash": ""
+  },
+  "app/screens/Portofolio.tsx": {
+    "mtime": 1797440939.8007765,
+    "seen": 1797588327.0042844,
+    "ast_hash": "5552de414d9340d3a1ce8caf6a9ac88f",
+    "semantic_hash": ""
+  },
+  "app/screens/Tarik.tsx": {
+    "mtime": 1797350798.4387658,
+    "seen": 1797588327.0042875,
+    "ast_hash": "d06b70857a0fa0bbec8af339ccd28823",
+    "semantic_hash": ""
+  },
+  "eslint.config.mjs": {
+    "mtime": 1790094655.4578547,
+    "seen": 1797588327.004291,
+    "ast_hash": "dfa1f5f6a7037bf39dc510f30b180002",
+    "semantic_hash": ""
+  },
+  "next.config.ts": {
+    "mtime": 1797221004.7165046,
+    "seen": 1797588327.0042944,
+    "ast_hash": "9b543cd31a92854fc38c86d580effc16",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1797269436.6550388,
+    "seen": 1797588327.0042975,
+    "ast_hash": "4aad8c93cc53a57cc687da2a342ee4b9",
+    "semantic_hash": ""
+  },
+  "postcss.config.mjs": {
+    "mtime": 1790094655.4895089,
+    "seen": 1797588327.0042994,
+    "ast_hash": "239f3ebf717465dc636818a1a619398d",
+    "semantic_hash": ""
+  },
+  "tailwind.config.ts": {
+    "mtime": 1790130659.139441,
+    "seen": 1797588327.0043008,
+    "ast_hash": "31e2e808a918732abef1ad842ec73609",
+    "semantic_hash": ""
+  },
+  "tsconfig.json": {
+    "mtime": 1790094701.6657476,
+    "seen": 1797588327.0043025,
+    "ast_hash": "02fc19ad21338c2ab820a70136310db4",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1790095267.464663,
+    "seen": 1797588327.0053313,
+    "ast_hash": "01e8142356e15c3404e0d84c48187cd0",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1790095267.464663,
+    "seen": 1797588327.0053327,
+    "ast_hash": "5c27369b226fcf2be8a6cfe52224e767",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1797182955.5745695,
+    "seen": 1797588327.0053344,
+    "ast_hash": "5a3843d5dd80f3de70d6880f076961d5",
+    "semantic_hash": ""
+  },
+  "plan-desain.md": {
+    "mtime": 1797266978.970166,
+    "seen": 1797588327.005336,
+    "ast_hash": "69e7fce57e566eb68d8f2b07d89501f5",
+    "semantic_hash": ""
+  },
+  "roadmap-frontend.md": {
+    "mtime": 1797223122.6606843,
+    "seen": 1797588327.0053377,
+    "ast_hash": "818950d5717c7f9794e55cbac468596c",
+    "semantic_hash": ""
+  },
+  "roadmap.md": {
+    "mtime": 1797223128.6683335,
+    "seen": 1797588327.0053391,
+    "ast_hash": "cf470541233efd72447416b1d06429ef",
+    "semantic_hash": ""
+  }
+}
